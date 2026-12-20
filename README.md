@@ -51,5 +51,4 @@ garbage-classifier/
 │   └── test/
 │
 ├── requirements.txt                # 依赖清单
-├── .gitignore
 └── README.md
