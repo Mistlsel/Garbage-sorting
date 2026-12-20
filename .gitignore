@@ -1,0 +1,36 @@
+
+## 对应的 `.gitignore`
+
+```gitignore
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 数据集（体积大，不上传）
+data/
+splits/
+
+# 模型权重（可选：小权重可上传，大权重用 Git LFS）
+# models/*.pth
+
+# 评估产物（可随时重新生成）
+models/confusion_matrix.png
+models/eval_report.txt
+models/history_*.json
+models/record_*.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 系统文件
+.DS_Store
+Thumbs.db
