@@ -29,7 +29,7 @@ garbage-classifier/
 │   └── app.py                      # Streamlit 可视化界面
 │
 ├── models/                         # 模型权重与训练产物
-│   ├── best_model_resnet18.pth     # ResNet18 最优权重（已上传）
+│   ├── best_model_resnet18.pth     # ResNet18 最优权重
 │   ├── best_model_baseline.pth     # 轻量级 CNN 权重（可选）
 │   ├── class_names.json            # 类别索引映射（训练时生成）
 │   ├── history_resnet18_*.json     # 训练曲线记录
