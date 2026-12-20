@@ -117,22 +117,6 @@ python -m backend.train --model baseline --epochs 15
 - `history_*.json`：逐 epoch 训练曲线数据
 - `record_*.json`：本次实验的配置与结果记录
 
-常用参数：
-
-```bash
-python -m backend.train --model resnet18 --epochs 20 --batch_size 32 --lr 1e-3
-```
-
-| 参数 | 默认值 | 含义 |
-| --- | --- | --- |
-| `--model` | resnet18 | resnet18 / baseline |
-| `--epochs` | 15 | 训练轮数 |
-| `--batch_size` | 32 | 批大小 |
-| `--lr` | 1e-3 | 学习率 |
-| `--data_dir` | splits | 数据目录 |
-| `--save_dir` | models | 权重保存目录 |
-| `--seed` | 42 | 随机种子 |
-| `--num_workers` | 2 | 数据加载进程数 |
 
 ### 第三步：测试集评估
 
@@ -157,32 +141,8 @@ streamlit run frontend/app.py
 
 > **缓存提示**：前端用 `@st.cache_resource` 常驻模型，重新训练后修改了权重，需 `Ctrl+C` 彻底停掉 streamlit 进程再重启，仅刷新浏览器不会重新加载。
 
-## 七、推理接口
 
-```python
-from PIL import Image
-from backend.predict import GarbagePredictor
-
-predictor = GarbagePredictor(model_path='models/best_model_resnet18.pth')
-result = predictor.predict(Image.open('sample.jpg').convert('RGB'))
-
-print(result['info']['name'])       # 物品中文名
-print(result['info']['type'])       # 垃圾属性
-print(result['confidence'])         # 置信度 (0~1)
-print(result['top3'])               # Top-3 (类别key, 概率) 列表
-```
-
-`GarbagePredictor` 会自动从权重文件读取 `arch` 字段匹配模型结构（ResNet18 或基线 CNN），并从 `class_names.json` 读取类别映射，无需手动指定顺序。
-
-## 八、设计要点
-
-1. **类别映射自洽**：训练端 `ImageFolder` 生成的字母序映射落盘为 `class_names.json`，推理端强制读取同一份文件，杜绝手写顺序错位。
-2. **权重自描述**：checkpoint 中保存 `arch`、`class_names`、`val_acc`，便于加载时自动识别与核对。
-3. **可复现实验**：固定 Python / NumPy / PyTorch 随机种子，`cudnn.deterministic=True`，对比实验公平。
-4. **学习率调度**：采用 CosineAnnealing 余弦退火，配合早停保存最优权重，缓解过拟合。
-5. **轻量级基线优化**：基线 CNN 使用「卷积 + BatchNorm + 全局平均池化」结构，参数量约 150 万，避免旧版全连接层参数过大导致训练缓慢。
-
-## 九、常见问题
+## 七、常见问题
 
 | 问题 | 解决办法 |
 | --- | --- |
