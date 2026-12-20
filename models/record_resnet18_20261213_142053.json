@@ -1,0 +1,19 @@
+{
+  "timestamp": "20261213_142053",
+  "arch": "resnet18",
+  "epochs": 15,
+  "batch_size": 32,
+  "lr": 0.001,
+  "seed": 42,
+  "device": "cpu",
+  "best_val_acc": 0.9688195991091314,
+  "test_acc": 0.9692982456140351,
+  "class_names": [
+    "Battery",
+    "Cardboard",
+    "Food Organics",
+    "Paper",
+    "Plastic",
+    "Vegetation"
+  ]
+}
